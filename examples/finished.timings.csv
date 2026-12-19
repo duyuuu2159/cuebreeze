@@ -1,0 +1,6 @@
+﻿section,title,target_s,actual_s,delta_s,units,marked_pause_s
+1,"First light",18.000,17.936,-0.064,32,1.500
+2,"On the crossing",24.000,25.650,1.650,40,2.000
+3,"A little ritual",20.000,16.938,-3.063,34,1.000
+4,"Back to shore",14.000,12.626,-1.374,26,0.000
+,"Total",76.000,73.150,-2.850,132,4.500

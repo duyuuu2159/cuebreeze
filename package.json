@@ -1,0 +1,13 @@
+{
+  "name": "cuebreeze",
+  "version": "1.0.0",
+  "description": "An offline bilingual teleprompter with rehearsal timing and pace replay.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/core.test.cjs tests/project.test.cjs",
+    "test:browser": "node tests/browser.cjs",
+    "build": "node tools/inline.cjs dist/cuebreeze.html"
+  },
+  "engines": { "node": ">=20" }
+}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111618">
+  <meta name="description" content="CueBreeze — a bilingual, offline teleprompter with rehearsal timing and pace replay.">
+  <title>CueBreeze</title>
+  <link rel="stylesheet" href="src/studio.css">
+</head>
+<body>
+  <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="symbols">
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M13 6l5 5M4 20l5-1L20 8a2.7 2.7 0 0 0-4-4L5 15l-1 5Z"/><path d="M13 20h7"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M3 7V5a1 1 0 0 1 1-1h5l2 3h9a1 1 0 0 1 1 1v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Zm0 3h18"/></symbol>
+    <symbol id="i-report" viewBox="0 0 24 24"><path d="M4 4v16h17M9 15V9m5 6V5m5 10v-3"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.83c-.7.3-1 .65-1 1.67m0 3h.01"/></symbol>
+    <symbol id="i-mirror" viewBox="0 0 24 24"><path d="M12 3v3m0 5v2m0 5v3M8 6v12H2L8 6Zm8 0v12h6L16 6Z"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3M7 11h10m-4-4 4 4-4 4"/></symbol>
+    <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke-width="2.5" d="M6 4v16l14-8z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path stroke-width="4.5" d="M8 5v14m8 0v14"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path fill="currentColor" d="M18 5 8 12l10 7Z"/><path d="M5 5v14"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path fill="currentColor" d="m6 5 10 7-10 7Z"/><path d="M19 5v14"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 5M4 5v6h6"/></symbol>
+    <symbol id="i-finish" viewBox="0 0 24 24"><path d="M5 21V4c5-5 9 4 15 0v10c-6 4-10-5-15 0"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h10M9 18h8M3 6h1m-1 6h1m-1 6h1"/></symbol>
+    <symbol id="i-tune" viewBox="0 0 24 24"><path d="M4 7h8m5 0h3M4 17h3m5 0h8"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></symbol>
+    <symbol id="i-speed" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0H4Zm8-4 4-5"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M2 18 8 5l6 13M5 14h6m10 4v-7m0 4a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z"/></symbol>
+    <symbol id="i-guide" viewBox="0 0 24 24"><path d="M3 6h18M3 18h18M3 10l3 2-3 2zm18 0-3 2 3 2Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-storage" viewBox="0 0 24 24"><path d="M12 3 4 6v6q0 6 8 9 8-3 8-9V6ZM8.5 12l2.5 2.5 5-5"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4 8a9 9 0 1 1 0 8M4 3v5h5"/><path fill="currentColor" d="m10 9 5 3-5 3Z"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 34 32" aria-hidden="true" width="34" height="32" fill="none">
+        <path d="M4 9h15a3.6 3.6 0 1 0-3.6-3.6M2 16h25a4 4 0 1 0-4-4M6 23h12a3.6 3.6 0 1 1-3.6 3.6" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+      <span>CueBreeze</span>
+    </div>
+    <h1 id="title"></h1>
+    <nav>
+      <button id="edit" class="soft" data-icon="edit" data-a="edit"><span data-t="edit"></span></button>
+      <button id="files" data-icon="file" data-a="files"><span data-t="files"></span></button>
+      <button id="report" data-icon="report" data-a="report"><span data-t="report"></span></button>
+      <span class="divider"></span>
+      <button id="language" data-a="lang"></button>
+      <button id="help" data-icon="help" data-a="help"></button>
+    </nav>
+  </header>
+  <main>
+    <section class="stage panel" id="stage" data-a="stage">
+      <div class="stage-top">
+        <span id="status" role="status"></span>
+        <span id="counter" role="timer">00:00.0</span>
+        <span class="total">/ <span id="target"></span></span>
+        <button id="leaveReplay" class="soft" data-t="leave" hidden></button>
+        <div class="stage-actions">
+          <button id="mirror" data-icon="mirror" data-a="mirror" aria-pressed="false"></button>
+          <button id="screen" data-icon="screen" data-a="screen" aria-pressed="false"></button>
+          <button id="focus" data-icon="focus" data-a="focus" aria-pressed="false"></button>
+        </div>
+      </div>
+      <div id="reader" tabindex="0" role="region" data-a="touch"></div>
+      <div class="stage-foot">
+        <div class="seek-wrap">
+          <input id="seek" type="range" min="0" max="10000" value="0" data-a="seek">
+          <div id="marks"></div>
+        </div>
+        <div class="transport">
+          <div class="position" id="position"></div>
+          <div class="commands">
+            <button id="reset" data-icon="restart" data-a="reset"></button>
+            <button id="prev" data-icon="prev" data-a="prev"></button>
+            <button id="play" class="primary" data-icon="play" data-a="start"></button>
+            <button id="next" data-icon="next" data-a="next"></button>
+            <button id="finish" data-icon="finish" data-a="finish"></button>
+          </div>
+          <div id="percent">0%</div>
+        </div>
+      </div>
+    </section>
+    <aside>
+      <section class="sheet panel">
+        <div class="section-title"><h2 data-icon="list"><span data-t="rundown"></span></h2><span id="count"></span></div>
+        <div id="sections"></div>
+        <div class="sheet-total"><span data-t="target"></span><strong id="fullTarget"></strong></div>
+      </section>
+      <section class="controls panel">
+        <div class="section-title"><h2 data-icon="tune"><span data-t="controls"></span></h2></div>
+        <label for="speed" data-icon="speed"><span data-t="speed"></span><output id="rateValue"></output></label>
+        <input id="speed" type="range" min="30" max="420" step="1">
+        <label for="size" data-icon="text"><span data-t="size"></span><output id="sizeValue"></output></label>
+        <input id="size" type="range" min="22" max="88" step="1">
+        <label for="guide" class="switch" data-icon="guide">
+          <span data-t="guide"></span><input id="guide" type="checkbox" role="switch">
+        </label>
+      </section>
+    </aside>
+  </main>
+  <footer>
+    <button id="keys" data-icon="keyboard"><span data-t="keys"></span></button>
+    <span><kbd>Space</kbd> <span data-t="playPause"></span></span>
+    <span><kbd>←</kbd><kbd>→</kbd> <span data-t="section"></span></span>
+    <span><kbd>↑</kbd><kbd>↓</kbd> <span data-t="speed"></span></span>
+    <span><kbd>F</kbd> <span data-t="focus"></span></span>
+    <span class="offline" data-icon="storage" data-t="offline"></span>
+  </footer>
+
+  <dialog id="editor" aria-labelledby="editTitle">
+    <div class="dialog-title"><h2 id="editTitle" data-t="edit"></h2><button data-close data-icon="close" data-a="close"></button></div>
+    <form id="scriptForm">
+      <label for="name" data-t="name"></label>
+      <input id="name" type="text" maxlength="100" required>
+      <div class="edit-tools">
+        <button type="button" id="addSection" data-icon="add"><span data-t="section"></span></button>
+        <button type="button" id="addPause" data-icon="pause"><span data-t="pauseMark"></span></button>
+        <button type="button" id="addFile" data-icon="upload"><span data-t="importText"></span></button>
+      </div>
+      <textarea id="source" rows="12" required data-a="script" spellcheck="false"></textarea>
+      <p class="hint" data-t="syntax"></p>
+      <p id="parser" role="status"></p>
+      <p class="warning" id="editWarning" data-t="editWarning" hidden></p>
+      <div class="dialog-actions">
+        <button type="button" data-close data-t="cancel"></button>
+        <button type="submit" class="primary" data-icon="check"><span data-t="apply"></span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="projects" aria-labelledby="fileTitle">
+    <div class="dialog-title"><h2 id="fileTitle" data-t="files"></h2><button data-close data-icon="close" data-a="close"></button></div>
+    <div class="file-list">
+      <button id="saveProject" data-icon="download"><span data-t="save"></span></button>
+      <button id="loadProject" data-icon="upload"><span data-t="load"></span></button>
+      <button id="saveScript" data-icon="download"><span data-t="saveText"></span></button>
+    </div>
+    <p data-t="privacy" class="hint"></p>
+    <h3 data-t="samples"></h3>
+    <div class="samples"><button id="sampleEn">The Morning Ferry</button><button id="sampleZh">清晨的渡轮</button></div>
+    <p data-t="replaceHint" class="hint"></p>
+    <p class="warning" id="fileError" role="alert"></p>
+  </dialog>
+
+  <dialog id="summary" aria-labelledby="reportTitle">
+    <div class="dialog-title"><h2 id="reportTitle" data-t="report"></h2><button data-close data-icon="close" data-a="close"></button></div>
+    <p id="takeName"></p>
+    <div id="takeChoice">
+      <button id="currentRun" data-t="currentRun"></button><button id="lastRun" data-t="lastRun"></button>
+    </div>
+    <div class="report-body">
+      <table>
+        <thead><tr><th data-t="section"></th><th data-t="goal"></th><th data-t="actual"></th><th data-t="delta"></th></tr></thead>
+        <tbody id="reportRows"></tbody>
+        <tfoot id="reportTotals"></tfoot>
+      </table>
+    </div>
+    <p class="hint" data-t="reportHint"></p>
+    <div class="dialog-actions">
+      <button class="soft" id="csv" data-icon="download"><span data-t="csv"></span></button>
+      <button class="primary" id="replay" data-icon="replay"><span data-t="replay"></span></button>
+    </div>
+  </dialog>
+
+  <dialog id="manual" aria-labelledby="helpTitle">
+    <div class="dialog-title"><h2 id="helpTitle" data-t="help"></h2><button data-close data-icon="close" data-a="close"></button></div>
+    <ol id="tips"></ol>
+    <h3 data-t="keys"></h3>
+    <dl id="keymap"></dl>
+    <p class="hint" data-t="keyHint"></p>
+  </dialog>
+  <input id="pickText" type="file" accept=".txt,.md,text/plain" hidden>
+  <input id="pickProject" type="file" accept=".json,.txt,.md,application/json,text/plain" hidden>
+  <div id="toast" role="status" hidden></div>
+  <noscript>Enable JavaScript to run CueBreeze. 请开启 JavaScript 来加载提词器。</noscript>
+  <script src="src/core.js"></script>
+  <script src="src/samples.js"></script>
+  <script src="src/labels.js"></script>
+  <script src="src/reader.js"></script>
+  <script src="src/studio.js"></script>
+</body>
+</html>

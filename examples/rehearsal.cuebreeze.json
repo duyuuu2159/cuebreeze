@@ -1,0 +1,114 @@
+{
+  "format": "CueBreeze",
+  "version": 1,
+  "title": "The Morning Ferry",
+  "source": "# First light | 00:18\nAt five this morning, the harbor sounded like a kitchen.\n[pause 1.5]\nA spoon tapped the rim of a cup. A gull laughed. Then a ferry pulled away, taking half the town to work.\n\n# On the crossing | 00:24\nFrom the upper deck you can see the bakery lights switch on, one window at a time.\nThe crossing takes eleven minutes. Just long enough, says the captain, for a cup of tea to cool to exactly the right temperature.\n[pause 2]\n\n# A little ritual | 00:20\nThere’s an empty seat by the rail. Nobody sits there until we pass the lighthouse.\nThat’s where the schoolchildren leave their bags while they count the seals on the rocks.\n[pause 1]\nToday they counted seven.\n\n# Back to shore | 00:14\nThe ramp comes down. Bicycles rattle across the boards, and the town begins again.\nFor Harbor Radio, this is Maya Chen. Thanks for crossing with us.\n",
+  "settings": {
+    "speed": 112,
+    "size": 48,
+    "mirror": false,
+    "guide": true,
+    "lang": "en"
+  },
+  "current": [
+    [
+      0,
+      0
+    ],
+    [
+      4444.444444444444,
+      10
+    ],
+    [
+      5944.444444444444,
+      11
+    ],
+    [
+      7050,
+      13.4875
+    ],
+    [
+      17503.125,
+      33
+    ],
+    [
+      23800,
+      44.75416666666667
+    ]
+  ],
+  "last": [
+    [
+      0,
+      0
+    ],
+    [
+      4761.904761904762,
+      10
+    ],
+    [
+      6261.904761904762,
+      11
+    ],
+    [
+      8500,
+      15.7
+    ],
+    [
+      17936.36363636364,
+      33
+    ],
+    [
+      21500,
+      39.53333333333333
+    ],
+    [
+      28888.23529411765,
+      50
+    ],
+    [
+      29200,
+      50.44166666666666
+    ],
+    [
+      40800,
+      71.32166666666666
+    ],
+    [
+      41586.71875000001,
+      73
+    ],
+    [
+      43586.71875000001,
+      74
+    ],
+    [
+      50617.96875000001,
+      89
+    ],
+    [
+      57649.21875000001,
+      104
+    ],
+    [
+      58649.21875000001,
+      105
+    ],
+    [
+      60524.21875000001,
+      109
+    ],
+    [
+      63800,
+      115.98833333333333
+    ],
+    [
+      67248.3606557377,
+      123
+    ],
+    [
+      73150,
+      135
+    ]
+  ],
+  "finished": false
+}
