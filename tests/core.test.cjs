@@ -207,3 +207,47 @@ test('clock rounds across minute boundaries without a negative zero', () => {
   assert.equal(C.delta(-1600), '−00:01.6');
   assert.equal(C.delta(100), '+00:00.1');
 });
+test('a report with no displayed overrun does not offer a shortcut', () => {
+  const m = C.parse('# 开场 | 00:01\n你好');
+  const r = C.fresh(m);
+  assert.equal(C.longestOverrun(m, r), null);
+  C.advance(r, m, 1049, 60);
+  assert.equal(C.longestOverrun(m, r), null);
+  C.advance(r, m, 1, 60);
+  assert.deepEqual(C.longestOverrun(m, r), { index: 0, excess: 50, ms: 0 });
+});
+
+test('revisits accumulate but replay begins at the first timed visit, not an earlier scrub', () => {
+  const m = C.parse('# A | 00:01\nOne two\n# B | 00:01\nThree four');
+  const r = C.restoreRun(m, [[0,2], [0,0], [1000,1], [1000,3], [2000,4], [2000,0],
+    [2500,1], [2500,2], [4500,4]]);
+  const before = JSON.stringify(r);
+  const over = C.longestOverrun(m, r);
+  assert.deepEqual(over, { index: 1, excess: 2000, ms: 1000 });
+  assert.equal(C.atTime(r, over.ms), 3);
+  assert.equal(JSON.stringify(r), before);
+});
+
+test('ties prefer the first section in the script and planned holds count', () => {
+  const m = C.parse('# A | 00:01\n[pause 1] One\n# B | 00:01\nTwo three');
+  const r = C.fresh(m);
+  C.seek(r, m, 2);
+  C.advance(r, m, 2000, 60);
+  C.seek(r, m, 0);
+  C.advance(r, m, 2000, 60);
+  assert.deepEqual(C.longestOverrun(m, r), { index: 0, excess: 1000, ms: 2000 });
+});
+
+test('Markdown timing report is deterministic, escaped and bilingual', () => {
+  const [m, r] = setup('One | two\n# 第二段 | 00:03\n三四 [暂停 1.2]');
+  C.advance(r, m, 2500, 120);
+  const en = C.markdownReport(m, r, 'en', 'A | **rehearsal** `draft` <script>');
+  assert.match(en, /^# Timing report\n/);
+  assert.match(en, /A &#124; &#42;&#42;rehearsal&#42;&#42; &#96;draft&#96; &lt;script&gt;/);
+  assert.match(en, /\| 2 \| 第二段 \|/);
+  assert.match(en, /\|  \| \*\*Total\*\* \|/);
+  assert.doesNotMatch(en, /\r/);
+  const zh = C.markdownReport(m, r, 'zh');
+  assert.match(zh, /^# 计时报告\n/);
+  assert.match(zh, /\| 段号 \| 段落 \|/);
+});

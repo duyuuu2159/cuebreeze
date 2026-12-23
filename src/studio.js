@@ -427,6 +427,14 @@
     model.sections.forEach((s, i) => add($('reportRows'), titleOf(s), s.target, run.actual[i], s.estimated));
     add($('reportTotals'), t('target'), model.target, run.ms, false);
     $('replay').disabled = !run.ms;
+    const over = C.longestOverrun(model, run);
+    const button = $('reviewOverrun');
+    button.hidden = !over;
+    if (over) {
+      const label = t('overrun').replace('{n}', over.index + 1) + ' · ' + C.delta(over.excess);
+      text($('overrunLabel'), label);
+      describe(button, label + ' · ' + titleOf(model.sections[over.index]) + ' · ' + C.clock(over.ms, true));
+    }
   }
   function openReport() {
     const wasShowingLast = review && review.run === project.take;
@@ -435,11 +443,13 @@
     showingLast = !!(project.take && (project.finished || wasShowingLast || !project.run.ms));
     reportRows();
   }
-  function replay() {
+  function replay(fromOverrun = false) {
     const run = selectedRun();
     if (!run.ms) return;
+    const start = fromOverrun ? C.longestOverrun(project.model, run)?.ms : 0;
+    if (start == null) return;
     $('summary').close();
-    review = { ms: 0, run };
+    review = { ms: start, run };
     toggle();
   }
 
@@ -555,7 +565,8 @@
 
   const handlers = {
     play: toggle, reset: restart, prev: () => goTo(active - 1), next: () => goTo(active + 1),
-    finish, report: openReport, replay, leaveReplay, mirror, screen, focus: focusMode, saveProject,
+    finish, report: openReport, replay: () => replay(), reviewOverrun: () => replay(true),
+    leaveReplay, mirror, screen, focus: focusMode, saveProject,
     currentRun: () => { showingLast = false; reportRows(); },
     lastRun: () => { showingLast = true; reportRows(); },
     edit: () => editor(project.title, project.source),
@@ -570,6 +581,8 @@
     saveScript: () => save(project.source, '.txt', 'text/plain;charset=utf-8'),
     csv: () => save(C.report(project.model, selectedRun(), project.settings.lang),
       '.timings.csv', 'text/csv;charset=utf-8'),
+    markdown: () => save(C.markdownReport(project.model, selectedRun(), project.settings.lang, project.title),
+      '.timings.md', 'text/markdown;charset=utf-8'),
     loadProject: () => $('pickProject').click(),
     addFile: () => $('pickText').click(),
     addPause: () => insert(project.settings.lang === 'zh' ? '[暂停 1.5]' : '[pause 1.5]'),

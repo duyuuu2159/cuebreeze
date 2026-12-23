@@ -169,6 +169,25 @@
     return pos + (next[1] - pos) * (ms - a) / (next[0] - a);
   }
 
+  function longestOverrun(model, run) {
+    let best = null;
+    for (const { index, target } of model.sections) {
+      const excess = run.actual[index] - target;
+      if (Math.round(excess / 100) > 0 && (!best || excess > best.excess)) {
+        best = { index, excess };
+      }
+    }
+    if (!best) return null;
+    // Zero-duration jumps are not visits. A timed interval belongs to its start block.
+    for (let i = 0; i + 1 < run.trace.length; i++) {
+      const [ms, pos] = run.trace[i];
+      if (run.trace[i + 1][0] > ms && blockAt(model, pos).section === best.index) {
+        return { ...best, ms };
+      }
+    }
+    return null;
+  }
+
   function complete(run, model) {
     return run.pos >= model.length || run.ms >= LIMITS.ms || run.trace.length >= LIMITS.points;
   }
@@ -259,7 +278,35 @@
     return '\uFEFF' + rows.join('\r\n') + '\r\n';
   }
 
+  // A plain-text companion to CSV for issue trackers, chat and rehearsal notes.
+  // Escape user text as plain Markdown; the script itself is never included.
+  function markdownReport(model, run, lang = 'en', title = '') {
+    const zh = lang === 'zh';
+    const clean = value => String(value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/\\/g, '&#92;').replace(/`/g, '&#96;')
+      .replace(/\r\n?|\n/g, '<br>')
+      .replace(/[|*_~\[\]()]/g, character => ({ '|': '&#124;', '*': '&#42;', '_': '&#95;', '~': '&#126;', '[': '&#91;', ']': '&#93;', '(': '&#40;', ')': '&#41;' })[character]);
+    const sec = ms => (ms / 1000).toFixed(3);
+    const heading = zh ? '计时报告' : 'Timing report';
+    const columns = zh
+      ? ['段号', '段落', '目标秒数', '实际秒数', '差值秒数', '字词数', '标记停顿秒数']
+      : ['Section', 'Title', 'Target (s)', 'Actual (s)', 'Delta (s)', 'Units', 'Marked pause (s)'];
+    const lines = ['# ' + heading];
+    if (title) lines.push('', '**' + clean(title) + '**');
+    lines.push('', '| ' + columns.join(' | ') + ' |', '| ' + columns.map(() => '---').join(' | ') + ' |');
+    model.sections.forEach((s, i) => {
+      const name = s.name || (zh ? '讲稿' : 'Script');
+      const actual = run.actual[i];
+      lines.push('| ' + [i + 1, clean(name), sec(s.target), sec(actual), sec(actual - s.target),
+        s.units, sec(s.pauses)].join(' | ') + ' |');
+    });
+    lines.push('|  | **' + (zh ? '总计' : 'Total') + '** | ' +
+      [sec(model.target), sec(run.ms), sec(run.ms - model.target), model.units, sec(model.pauses)].join(' | ') + ' |');
+    return lines.join('\n') + '\n';
+  }
+
   return { DEFAULTS, LIMITS, clamp, clock, delta, pad, CueError, targetMs, offsets, parse,
     blockAt, sectionAt, fresh, seek, advance, atTime, complete, project, unproject,
-    restoreRun, encode, decode, report };
+    restoreRun, encode, decode, report, markdownReport, longestOverrun };
 });

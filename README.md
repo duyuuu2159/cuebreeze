@@ -10,7 +10,7 @@
 
 1. Open [index.html](index.html) in a recent desktop browser. Keep its `src/` folder beside it. No server, account, install or build is required.
 2. Press **Space** or tap the script. Adjust speed with **↑ / ↓**. Click a section in **Rundown** or use **← / →** to move between sections.
-3. Press the flag to finish early, or read to the end. In **Timing report**, inspect each split, choose **Replay pace**, or download a UTF-8 CSV.
+3. Press the flag to finish early, or read to the end. In **Timing report**, inspect each split, choose **Replay pace**, or download a UTF-8 CSV/Markdown report for notes and issue trackers.
 4. Use **Files → Save project** before closing. Nothing is uploaded or automatically stored. Open the resulting `.cuebreeze.json` to continue, including on a different machine.
 
 **Try a comparison without waiting:** open [the rehearsal example](examples/rehearsal.cuebreeze.json) through **Files → Open project or text**. It resumes paused at 00:23.8. In **Timing report → Last finished take**, the crossing went about 1.7 seconds over target even though the whole show came in under time.
@@ -71,7 +71,10 @@ Use Tab to reach buttons and native sliders, and Enter or Space to activate butt
 
 ## How to read the numbers
 
+**Review the largest overrun.** When the selected take has a positive displayed delta, jump to that section's first timed visit. Replay continues along the recorded timeline. Repeat visits count; zero-time scrubs do not. Ties use script order. Exit replay to return to the untouched rehearsal.
+
 - **Actual** is how long the prompter was advancing in a section, including marked holds and repeat visits. A jump adds no time to skipped text. The tool does not listen to speech or infer when you finished speaking.
+- **Markdown** is a compact, escaped table containing the same section timings as CSV. It includes no script text, so it is convenient to paste into a review or issue without exposing the whole draft.
 - **Replay** follows the recorded timing, jumps and speed changes. It does not record audio, video, manual pause lengths or exact pixel positions. In replay the slider seeks through time; leaving replay restores the working run.
 - The controller pauses when its tab becomes hidden. If the browser stalls for more than 2.5 seconds, the unobservable gap is discarded and playback stops. A project always reopens stopped.
 - The app retains the current run and the last finished take only. Applying changed script text clears both. Save a project before editing. Exported files contain readable text and are not encrypted.

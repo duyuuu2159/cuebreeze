@@ -179,6 +179,8 @@ textarea {font:16px/1.55 "Segoe UI","Microsoft YaHei",sans-serif; min-height:120
 #takeName {color:var(--quiet); margin:-10px 0 18px}
 #takeChoice {display:flex; gap:5px; margin-bottom:12px}
 .report-body {max-height:48vh; overflow-y:auto}
+#reviewOverrun {width:100%; margin-top:12px; height:auto; min-height:44px; padding:8px; white-space:normal; color:var(--danger)}
+#overrunLabel {min-width:0; overflow-wrap:anywhere}
 .bar {display:block; height:4px; border-radius:2px; width:94%; margin:9px 0 2px; position:relative;
   background:linear-gradient(90deg,var(--signal) var(--spent),#394344 var(--spent))}
 .bar::after {content:""; position:absolute; left:var(--planned); height:10px; top:-3px; width:2px; background:var(--type); border-radius:1px}
