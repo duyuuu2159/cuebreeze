@@ -1,3 +1,5 @@
+> **维护地址已变更。** [查看新版源码和文档](https://github.com/duyuuu2159/duyu-offline/blob/main/apps/cuebreeze/README.zh-CN.md) · 本仓库保留原有版本与提交记录。
+
 # CueBreeze
 
 [English](README.md) · [示例工程](examples/rehearsal.cuebreeze.json) · [工程格式](docs/format.md) · [MIT 许可证](LICENSE)

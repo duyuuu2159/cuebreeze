@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/cuebreeze). This repository preserves the original versions and history.
+
 # CueBreeze
 
 [简体中文](README.zh-CN.md) · [Example take](examples/rehearsal.cuebreeze.json) · [Project format](docs/format.md) · [MIT](LICENSE)
